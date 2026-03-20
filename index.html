@@ -4,1336 +4,598 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI 학부모 상담 도우미</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
 <style>
-  :root {
-    --navy: #1a2744;
-    --navy-mid: #243560;
-    --blue: #2e5de0;
-    --blue-light: #4d78f5;
-    --mint: #34d4b0;
-    --mint-soft: #e6faf6;
-    --amber: #f5a623;
-    --rose: #f04e6e;
-    --surface: #f4f6fc;
-    --card: #ffffff;
-    --text: #1a2744;
-    --text-mid: #4a5578;
-    --text-soft: #8893b4;
-    --border: #e2e7f5;
-    --shadow: 0 4px 24px rgba(26,39,68,0.10);
-    --shadow-lg: 0 12px 48px rgba(26,39,68,0.16);
-    --radius: 18px;
-    --radius-sm: 10px;
-    --transition: all 0.28s cubic-bezier(0.4,0,0.2,1);
-  }
+:root {
+  --navy:#1a2744; --blue:#2e5de0; --blue-l:#4d78f5;
+  --mint:#34d4b0; --mint-s:#e6faf6;
+  --amber:#f5a623; --rose:#f04e6e;
+  --surface:#f4f6fc; --card:#fff;
+  --text:#1a2744; --mid:#4a5578; --soft:#8893b4; --border:#e2e7f5;
+  --sh:0 4px 24px rgba(26,39,68,.1); --sh2:0 12px 48px rgba(26,39,68,.16);
+  --r:18px; --rs:10px; --tr:all .28s cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--surface);color:var(--text);min-height:100vh;overflow-x:hidden}
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+/* HEADER */
+header{background:var(--navy);padding:0 32px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,.18)}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;font-weight:700;font-size:1.08rem}
+.logo-icon{width:34px;height:34px;background:linear-gradient(135deg,var(--blue-l),var(--mint));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.hbadge{background:rgba(52,212,176,.18);color:var(--mint);border:1px solid rgba(52,212,176,.3);padding:4px 12px;border-radius:20px;font-size:.78rem;font-weight:600}
 
-  body {
-    font-family: 'Noto Sans KR', sans-serif;
-    background: var(--surface);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
-  }
+/* LAYOUT */
+.app{display:grid;grid-template-columns:272px 1fr;min-height:calc(100vh - 64px)}
 
-  /* ===== HEADER ===== */
-  header {
-    background: var(--navy);
-    padding: 0 32px;
-    height: 64px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 16px rgba(0,0,0,0.18);
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: #fff;
-    font-weight: 700;
-    font-size: 1.08rem;
-    letter-spacing: -0.3px;
-  }
-  .logo-icon {
-    width: 34px; height: 34px;
-    background: linear-gradient(135deg, var(--blue-light), var(--mint));
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.1rem;
-  }
-  .header-right {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .header-badge {
-    background: rgba(52,212,176,0.18);
-    color: var(--mint);
-    border: 1px solid rgba(52,212,176,0.3);
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.78rem;
-    font-weight: 500;
-  }
+/* SIDEBAR */
+.sidebar{background:var(--card);border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;gap:6px;overflow-y:auto;animation:slideIn .4s ease}
+@keyframes slideIn{from{opacity:0;transform:translateX(-12px)}to{opacity:1;transform:none}}
+.slabel{font-size:.7rem;font-weight:700;color:var(--soft);letter-spacing:1.2px;text-transform:uppercase;padding:8px 12px 4px}
+.sbtn{display:flex;align-items:center;gap:10px;padding:12px;border-radius:var(--rs);cursor:pointer;border:none;background:transparent;text-align:left;width:100%;transition:var(--tr);color:var(--mid);font-family:inherit;font-size:.88rem;font-weight:500;position:relative}
+.sbtn:hover{background:var(--surface);color:var(--text)}
+.sbtn.active{background:linear-gradient(135deg,rgba(46,93,224,.1),rgba(52,212,176,.07));color:var(--blue);font-weight:700}
+.sbtn.active::before{content:'';position:absolute;left:0;top:6px;bottom:6px;width:3px;background:var(--blue);border-radius:2px}
+.sico{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;background:var(--surface);transition:var(--tr)}
+.sbtn.active .sico{background:linear-gradient(135deg,var(--blue),var(--blue-l))}
+.ssub{font-size:.72rem;font-weight:400;color:var(--soft);margin-top:1px}
+.divider{height:1px;background:var(--border);margin:6px 0}
 
-  /* ===== LAYOUT ===== */
-  .app {
-    display: grid;
-    grid-template-columns: 280px 1fr;
-    min-height: calc(100vh - 64px);
-  }
+/* CHECKLIST */
+.checklist{display:flex;flex-direction:column;gap:6px;padding:4px 6px}
+.ci{display:flex;align-items:center;gap:9px;padding:9px 12px;background:var(--surface);border-radius:8px;font-size:.84rem;cursor:pointer;transition:var(--tr);border:1.5px solid transparent}
+.ci:hover{border-color:var(--border);background:#fff}
+.ci.done{background:var(--mint-s);border-color:rgba(52,212,176,.3)}
+.cbox{width:18px;height:18px;border-radius:5px;border:2px solid var(--border);flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:var(--tr);font-size:.7rem}
+.ci.done .cbox{background:var(--mint);border-color:var(--mint);color:#fff}
 
-  /* ===== SIDEBAR ===== */
-  .sidebar {
-    background: var(--card);
-    border-right: 1px solid var(--border);
-    padding: 24px 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    overflow-y: auto;
-    animation: slideIn 0.4s ease;
-  }
-  @keyframes slideIn { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:none; } }
+/* MAIN */
+.main{padding:28px 32px;overflow-y:auto}
+.page{display:none}
+.page.on{display:block;animation:fadeUp .38s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ptitle{font-size:1.55rem;font-weight:900;color:var(--navy);margin-bottom:3px;letter-spacing:-.5px}
+.psub{font-size:.88rem;color:var(--soft);margin-bottom:24px}
 
-  .sidebar-section-label {
-    font-size: 0.72rem;
-    font-weight: 700;
-    color: var(--text-soft);
-    letter-spacing: 1.2px;
-    text-transform: uppercase;
-    padding: 8px 12px 4px;
-  }
+/* CARD */
+.card{background:var(--card);border-radius:var(--r);box-shadow:var(--sh);padding:22px;margin-bottom:18px;border:1px solid var(--border);transition:var(--tr);animation:fadeUp .4s ease both}
+.card:hover{box-shadow:var(--sh2);transform:translateY(-1px)}
+.ch{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.cico{width:40px;height:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0}
+.cb{background:linear-gradient(135deg,var(--blue),var(--blue-l))}
+.cm{background:linear-gradient(135deg,var(--mint),#2ec9a0)}
+.ca{background:linear-gradient(135deg,var(--amber),#f7c350)}
+.cr{background:linear-gradient(135deg,var(--rose),#f47a8a)}
+.ctitle{font-size:1rem;font-weight:700;color:var(--navy)}
+.cdesc{font-size:.8rem;color:var(--soft);margin-top:1px}
 
-  .step-btn {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 13px 14px;
-    border-radius: var(--radius-sm);
-    cursor: pointer;
-    border: none;
-    background: transparent;
-    text-align: left;
-    width: 100%;
-    transition: var(--transition);
-    color: var(--text-mid);
-    font-family: inherit;
-    font-size: 0.9rem;
-    font-weight: 500;
-    position: relative;
-  }
-  .step-btn:hover { background: var(--surface); color: var(--text); }
-  .step-btn.active {
-    background: linear-gradient(135deg, rgba(46,93,224,0.1), rgba(52,212,176,0.07));
-    color: var(--blue);
-    font-weight: 700;
-  }
-  .step-btn.active::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 6px; bottom: 6px;
-    width: 3px;
-    background: var(--blue);
-    border-radius: 2px;
-  }
-  .step-icon {
-    width: 36px; height: 36px;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1rem;
-    flex-shrink: 0;
-    background: var(--surface);
-    transition: var(--transition);
-  }
-  .step-btn.active .step-icon {
-    background: linear-gradient(135deg, var(--blue), var(--blue-light));
-  }
-  .step-btn.done .step-icon {
-    background: linear-gradient(135deg, var(--mint), #2ec9a0);
-  }
+/* FORM */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fgf{grid-column:1/-1}
+.fgrp{display:flex;flex-direction:column;gap:5px}
+label{font-size:.8rem;font-weight:600;color:var(--mid)}
+input,select,textarea{padding:10px 13px;border:1.5px solid var(--border);border-radius:var(--rs);font-family:inherit;font-size:.88rem;color:var(--text);background:var(--surface);transition:var(--tr);outline:none;resize:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 3px rgba(46,93,224,.1)}
+textarea{min-height:80px}
 
-  .divider { height: 1px; background: var(--border); margin: 8px 0; }
+/* TAGS */
+.tg{display:flex;flex-wrap:wrap;gap:7px;margin-top:3px}
+.tag{padding:5px 13px;border-radius:20px;border:1.5px solid var(--border);font-size:.8rem;font-weight:500;cursor:pointer;transition:var(--tr);background:#fff;color:var(--mid);user-select:none}
+.tag:hover{border-color:var(--blue);color:var(--blue)}
+.tb{background:var(--blue);border-color:var(--blue);color:#fff}
+.tm{background:var(--mint);border-color:var(--mint);color:#fff}
+.tr2{background:var(--rose);border-color:var(--rose);color:#fff}
 
-  /* ===== MAIN ===== */
-  .main {
-    padding: 32px;
-    overflow-y: auto;
-    animation: fadeUp 0.45s ease;
-  }
-  @keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:none; } }
+/* SLIDER */
+.srow{display:flex;justify-content:space-between;align-items:center}
+.sval{font-weight:700;color:var(--blue);font-size:.92rem}
+input[type=range]{-webkit-appearance:none;width:100%;height:5px;border-radius:3px;background:var(--border);outline:none;padding:0;border:none;box-shadow:none;margin-top:8px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--blue);cursor:pointer;box-shadow:0 2px 8px rgba(46,93,224,.35)}
 
-  .page-title {
-    font-size: 1.6rem;
-    font-weight: 900;
-    color: var(--navy);
-    margin-bottom: 4px;
-    letter-spacing: -0.5px;
-  }
-  .page-subtitle {
-    font-size: 0.9rem;
-    color: var(--text-soft);
-    margin-bottom: 28px;
-  }
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.sc{background:var(--card);border-radius:var(--rs);padding:14px;border:1px solid var(--border);text-align:center;transition:var(--tr);animation:fadeUp .5s ease both}
+.sc:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.snum{font-size:1.5rem;font-weight:900;margin-bottom:2px}
+.slb{font-size:.75rem;color:var(--soft);font-weight:500}
+.sc:nth-child(1) .snum{color:var(--blue)}
+.sc:nth-child(2) .snum{color:var(--mint)}
+.sc:nth-child(3) .snum{color:var(--amber)}
+.sc:nth-child(4) .snum{color:var(--rose)}
 
-  /* ===== CARDS ===== */
-  .card {
-    background: var(--card);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 24px;
-    margin-bottom: 20px;
-    border: 1px solid var(--border);
-    transition: var(--transition);
-    animation: fadeUp 0.4s ease both;
-  }
-  .card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
-  .card-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-  .card-icon {
-    width: 42px; height: 42px;
-    border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem;
-  }
-  .card-icon.blue { background: linear-gradient(135deg, var(--blue), var(--blue-light)); }
-  .card-icon.mint { background: linear-gradient(135deg, var(--mint), #2ec9a0); }
-  .card-icon.amber { background: linear-gradient(135deg, var(--amber), #f7c350); }
-  .card-icon.rose { background: linear-gradient(135deg, var(--rose), #f47a8a); }
-  .card-title {
-    font-size: 1.05rem;
-    font-weight: 700;
-    color: var(--navy);
-  }
-  .card-desc {
-    font-size: 0.82rem;
-    color: var(--text-soft);
-  }
+/* PROGRESS */
+.pi{margin-bottom:12px}
+.plr{display:flex;justify-content:space-between;margin-bottom:5px;font-size:.84rem}
+.pt{height:8px;background:var(--surface);border-radius:4px;overflow:hidden}
+.pf{height:100%;border-radius:4px;width:0;transition:width 1.1s cubic-bezier(.4,0,.2,1)}
+.pblue{background:linear-gradient(90deg,var(--blue),var(--blue-l))}
+.pmint{background:linear-gradient(90deg,var(--mint),#2ec9a0)}
+.pamber{background:linear-gradient(90deg,var(--amber),#f7c350)}
+.prose{background:linear-gradient(90deg,var(--rose),#f47a8a)}
 
-  /* ===== STUDENT INPUT ===== */
-  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  .form-group { display: flex; flex-direction: column; gap: 6px; }
-  .form-group.full { grid-column: 1/-1; }
-  label {
-    font-size: 0.82rem;
-    font-weight: 600;
-    color: var(--text-mid);
-    letter-spacing: 0.2px;
-  }
-  input, select, textarea {
-    padding: 11px 14px;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-family: inherit;
-    font-size: 0.9rem;
-    color: var(--text);
-    background: var(--surface);
-    transition: var(--transition);
-    outline: none;
-    resize: none;
-  }
-  input:focus, select:focus, textarea:focus {
-    border-color: var(--blue);
-    background: #fff;
-    box-shadow: 0 0 0 3px rgba(46,93,224,0.1);
-  }
-  textarea { min-height: 90px; }
+/* AI BUBBLE */
+.aib{background:linear-gradient(135deg,#f0f4ff,#f5fffe);border:1.5px solid rgba(46,93,224,.15);border-radius:var(--r);padding:18px;position:relative;overflow:hidden}
+.aib::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--mint))}
+.ailabel{display:inline-flex;align-items:center;gap:5px;background:linear-gradient(135deg,var(--blue),var(--blue-l));color:#fff;padding:3px 11px;border-radius:20px;font-size:.73rem;font-weight:700;margin-bottom:11px}
+.aitext{font-size:.88rem;line-height:1.8;color:var(--text);white-space:pre-line;min-height:20px}
 
-  /* ===== TAGS ===== */
-  .tag-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-  .tag {
-    padding: 5px 14px;
-    border-radius: 20px;
-    border: 1.5px solid var(--border);
-    font-size: 0.82rem;
-    font-weight: 500;
-    cursor: pointer;
-    transition: var(--transition);
-    background: #fff;
-    color: var(--text-mid);
-    user-select: none;
-  }
-  .tag:hover { border-color: var(--blue); color: var(--blue); }
-  .tag.selected {
-    background: var(--blue);
-    border-color: var(--blue);
-    color: #fff;
-  }
-  .tag.selected.mint { background: var(--mint); border-color: var(--mint); }
-  .tag.selected.rose { background: var(--rose); border-color: var(--rose); }
-  .tag.selected.amber { background: var(--amber); border-color: var(--amber); }
+/* SCENARIO CARDS */
+.sccard{background:#fff;border:1.5px solid var(--border);border-radius:var(--rs);padding:15px 16px;margin-bottom:10px;cursor:pointer;transition:var(--tr);position:relative;overflow:hidden}
+.sccard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:4px 0 0 4px}
+.scb::before{background:var(--blue)}.scm::before{background:var(--mint)}.sca::before{background:var(--amber)}.scr::before{background:var(--rose)}
+.sccard:hover{border-color:var(--blue);transform:translateX(3px);box-shadow:var(--sh)}
+.sccard.sel{border-color:var(--blue);background:rgba(46,93,224,.03)}
+.sct{font-weight:700;font-size:.9rem;margin-bottom:3px}
+.scd{font-size:.8rem;color:var(--soft);line-height:1.5}
 
-  /* ===== SLIDER ===== */
-  .slider-group { display: flex; flex-direction: column; gap: 6px; }
-  .slider-label-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-  .slider-value {
-    font-weight: 700;
-    color: var(--blue);
-    font-size: 0.95rem;
-  }
-  input[type=range] {
-    -webkit-appearance: none;
-    width: 100%;
-    height: 6px;
-    border-radius: 3px;
-    background: var(--border);
-    outline: none;
-    padding: 0;
-    border: none;
-    box-shadow: none;
-  }
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 20px; height: 20px;
-    border-radius: 50%;
-    background: var(--blue);
-    cursor: pointer;
-    box-shadow: 0 2px 8px rgba(46,93,224,0.35);
-    transition: var(--transition);
-  }
-  input[type=range]:focus::-webkit-slider-thumb { transform: scale(1.15); }
+/* CHIPS */
+.chip{display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:8px;font-size:.8rem;font-weight:600;cursor:pointer;border:1.5px solid;transition:var(--tr);margin:3px}
+.cdanger{background:rgba(240,78,110,.07);border-color:rgba(240,78,110,.3);color:var(--rose)}
+.cwarn{background:rgba(245,166,35,.07);border-color:rgba(245,166,35,.3);color:#c77d00}
+.cneutral{background:rgba(46,93,224,.07);border-color:rgba(46,93,224,.2);color:var(--blue)}
+.chip:hover,.chip.on{transform:translateY(-1px);box-shadow:0 3px 12px rgba(0,0,0,.13)}
+.chip.on{font-weight:800}
 
-  /* ===== PROGRESS BARS ===== */
-  .progress-item { margin-bottom: 14px; }
-  .progress-label-row {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 6px;
-    font-size: 0.85rem;
-  }
-  .progress-track {
-    height: 8px;
-    background: var(--surface);
-    border-radius: 4px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    border-radius: 4px;
-    transition: width 1s cubic-bezier(0.4,0,0.2,1);
-  }
-  .fill-blue { background: linear-gradient(90deg, var(--blue), var(--blue-light)); }
-  .fill-mint { background: linear-gradient(90deg, var(--mint), #2ec9a0); }
-  .fill-amber { background: linear-gradient(90deg, var(--amber), #f7c350); }
-  .fill-rose { background: linear-gradient(90deg, var(--rose), #f47a8a); }
+/* BUTTONS */
+.btn{padding:11px 22px;border-radius:var(--rs);border:none;font-family:inherit;font-size:.9rem;font-weight:700;cursor:pointer;transition:var(--tr);display:inline-flex;align-items:center;gap:7px}
+.bprim{background:linear-gradient(135deg,var(--blue),var(--blue-l));color:#fff;box-shadow:0 4px 14px rgba(46,93,224,.3)}
+.bprim:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(46,93,224,.4)}
+.bsec{background:var(--surface);color:var(--mid);border:1.5px solid var(--border)}
+.bsec:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+.bmint{background:linear-gradient(135deg,var(--mint),#2ec9a0);color:#fff;box-shadow:0 4px 14px rgba(52,212,176,.3)}
+.bmint:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(52,212,176,.4)}
+.brow{display:flex;gap:10px;justify-content:flex-end;margin-top:6px}
 
-  /* ===== BUTTONS ===== */
-  .btn {
-    padding: 12px 24px;
-    border-radius: var(--radius-sm);
-    border: none;
-    font-family: inherit;
-    font-size: 0.92rem;
-    font-weight: 700;
-    cursor: pointer;
-    transition: var(--transition);
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--blue), var(--blue-light));
-    color: #fff;
-    box-shadow: 0 4px 16px rgba(46,93,224,0.3);
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(46,93,224,0.4); }
-  .btn-primary:active { transform: translateY(0); }
-  .btn-secondary {
-    background: var(--surface);
-    color: var(--text-mid);
-    border: 1.5px solid var(--border);
-  }
-  .btn-secondary:hover { border-color: var(--blue); color: var(--blue); background: #fff; }
-  .btn-mint {
-    background: linear-gradient(135deg, var(--mint), #2ec9a0);
-    color: #fff;
-    box-shadow: 0 4px 16px rgba(52,212,176,0.3);
-  }
-  .btn-mint:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(52,212,176,0.4); }
-  .btn-row {
-    display: flex;
-    gap: 12px;
-    justify-content: flex-end;
-    margin-top: 8px;
-  }
-  .btn-full { width: 100%; justify-content: center; }
+/* COPY BTN */
+.cpbtn{padding:7px 14px;background:var(--surface);border:1.5px solid var(--border);border-radius:var(--rs);font-size:.78rem;font-weight:600;cursor:pointer;font-family:inherit;color:var(--mid);display:inline-flex;align-items:center;gap:5px;transition:var(--tr)}
+.cpbtn:hover{border-color:var(--mint);color:var(--mint)}
+.cpbtn.copied{border-color:var(--mint);color:var(--mint)}
 
-  /* ===== AI OUTPUT ===== */
-  .ai-bubble {
-    background: linear-gradient(135deg, #f0f4ff, #f5fffe);
-    border: 1.5px solid rgba(46,93,224,0.15);
-    border-radius: var(--radius);
-    padding: 20px;
-    position: relative;
-    overflow: hidden;
-  }
-  .ai-bubble::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 3px;
-    background: linear-gradient(90deg, var(--blue), var(--mint));
-  }
-  .ai-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: linear-gradient(135deg, var(--blue), var(--blue-light));
-    color: #fff;
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 0.75rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-    letter-spacing: 0.3px;
-  }
-  .ai-text {
-    font-size: 0.9rem;
-    line-height: 1.75;
-    color: var(--text);
-    white-space: pre-line;
-  }
+/* NOTICE */
+.note{padding:11px 15px;border-radius:var(--rs);font-size:.83rem;display:flex;gap:9px;align-items:flex-start;margin-bottom:14px;line-height:1.6}
+.ni{background:rgba(46,93,224,.07);border:1px solid rgba(46,93,224,.2);color:var(--blue)}
+.ns{background:var(--mint-s);border:1px solid rgba(52,212,176,.3);color:#1a8a70}
+.nw{background:rgba(245,166,35,.08);border:1px solid rgba(245,166,35,.3);color:#8a5800}
 
-  .scenario-card {
-    background: #fff;
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    padding: 16px;
-    margin-bottom: 12px;
-    cursor: pointer;
-    transition: var(--transition);
-    position: relative;
-    overflow: hidden;
-  }
-  .scenario-card::before {
-    content: '';
-    position: absolute;
-    left: 0; top: 0; bottom: 0;
-    width: 4px;
-    border-radius: 4px 0 0 4px;
-  }
-  .scenario-card.blue::before { background: var(--blue); }
-  .scenario-card.mint::before { background: var(--mint); }
-  .scenario-card.amber::before { background: var(--amber); }
-  .scenario-card.rose::before { background: var(--rose); }
-  .scenario-card:hover { border-color: var(--blue); transform: translateX(4px); box-shadow: var(--shadow); }
-  .scenario-card.selected { border-color: var(--blue); background: rgba(46,93,224,0.04); }
-  .scenario-title { font-weight: 700; font-size: 0.92rem; margin-bottom: 4px; }
-  .scenario-desc { font-size: 0.82rem; color: var(--text-soft); line-height: 1.5; }
+.slblhd{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--soft);margin:18px 0 9px}
+.kpi{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border-radius:9px;margin-bottom:7px;font-size:.86rem;line-height:1.55}
+.kpg{background:rgba(52,212,176,.07);border:1px solid rgba(52,212,176,.2)}
+.kpr{background:rgba(240,78,110,.06);border:1px solid rgba(240,78,110,.15)}
+.kpa{background:rgba(245,166,35,.07);border:1px solid rgba(245,166,35,.2)}
 
-  /* ===== SENSITIVE CHIPS ===== */
-  .sensitive-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 14px;
-    border-radius: 8px;
-    font-size: 0.82rem;
-    font-weight: 600;
-    cursor: pointer;
-    border: 1.5px solid;
-    transition: var(--transition);
-    margin: 4px;
-  }
-  .chip-danger { background: rgba(240,78,110,0.07); border-color: rgba(240,78,110,0.3); color: var(--rose); }
-  .chip-warning { background: rgba(245,166,35,0.07); border-color: rgba(245,166,35,0.3); color: #c77d00; }
-  .chip-neutral { background: rgba(46,93,224,0.07); border-color: rgba(46,93,224,0.2); color: var(--blue); }
-  .chip-danger:hover, .chip-warning:hover, .chip-neutral:hover { transform: translateY(-1px); box-shadow: var(--shadow); }
-
-  /* ===== COPY BUTTON ===== */
-  .copy-btn {
-    padding: 8px 16px;
-    background: var(--surface);
-    border: 1.5px solid var(--border);
-    border-radius: var(--radius-sm);
-    font-size: 0.8rem;
-    font-weight: 600;
-    cursor: pointer;
-    font-family: inherit;
-    color: var(--text-mid);
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    transition: var(--transition);
-  }
-  .copy-btn:hover { border-color: var(--mint); color: var(--mint); background: #fff; }
-  .copy-btn.copied { border-color: var(--mint); color: var(--mint); }
-
-  /* ===== LOADING ===== */
-  .loading-overlay {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(26,39,68,0.5);
-    backdrop-filter: blur(4px);
-    z-index: 200;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 16px;
-  }
-  .loading-overlay.show { display: flex; }
-  .spinner {
-    width: 48px; height: 48px;
-    border: 4px solid rgba(255,255,255,0.2);
-    border-top-color: var(--mint);
-    border-radius: 50%;
-    animation: spin 0.9s linear infinite;
-  }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  .loading-text { color: #fff; font-weight: 600; font-size: 0.95rem; }
-
-  /* ===== TYPING ===== */
-  @keyframes typing {
-    0%, 100% { opacity: 0.3; transform: translateY(0); }
-    50% { opacity: 1; transform: translateY(-4px); }
-  }
-  .typing-dot {
-    display: inline-block;
-    width: 8px; height: 8px;
-    background: var(--blue);
-    border-radius: 50%;
-    margin: 0 2px;
-    animation: typing 1.2s ease infinite;
-  }
-  .typing-dot:nth-child(2) { animation-delay: 0.2s; }
-  .typing-dot:nth-child(3) { animation-delay: 0.4s; }
-
-  /* ===== STAT CARDS ===== */
-  .stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
-  .stat-card {
-    background: var(--card);
-    border-radius: var(--radius-sm);
-    padding: 16px;
-    border: 1px solid var(--border);
-    text-align: center;
-    transition: var(--transition);
-    animation: fadeUp 0.5s ease both;
-  }
-  .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-  .stat-num { font-size: 1.6rem; font-weight: 900; margin-bottom: 2px; }
-  .stat-label { font-size: 0.78rem; color: var(--text-soft); font-weight: 500; }
-  .stat-card:nth-child(1) .stat-num { color: var(--blue); }
-  .stat-card:nth-child(2) .stat-num { color: var(--mint); }
-  .stat-card:nth-child(3) .stat-num { color: var(--amber); }
-  .stat-card:nth-child(4) .stat-num { color: var(--rose); }
-
-  /* ===== PAGES ===== */
-  .page { display: none; }
-  .page.active { display: block; animation: fadeUp 0.4s ease; }
-
-  /* ===== NOTICE ===== */
-  .notice {
-    padding: 12px 16px;
-    border-radius: var(--radius-sm);
-    font-size: 0.84rem;
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    margin-bottom: 16px;
-  }
-  .notice-info { background: rgba(46,93,224,0.07); border: 1px solid rgba(46,93,224,0.2); color: var(--blue); }
-  .notice-success { background: var(--mint-soft); border: 1px solid rgba(52,212,176,0.3); color: #1a8a70; }
-  .notice-warning { background: rgba(245,166,35,0.08); border: 1px solid rgba(245,166,35,0.3); color: #8a5800; }
-
-  /* ===== SECTION HEADING ===== */
-  .section-heading {
-    font-size: 0.82rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--text-soft);
-    margin: 20px 0 10px;
-  }
-
-  /* ===== CHECKLIST ===== */
-  .checklist { display: flex; flex-direction: column; gap: 8px; }
-  .check-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    padding: 10px 14px;
-    background: var(--surface);
-    border-radius: var(--radius-sm);
-    font-size: 0.88rem;
-    cursor: pointer;
-    transition: var(--transition);
-    border: 1.5px solid transparent;
-  }
-  .check-item:hover { border-color: var(--border); background: #fff; }
-  .check-item.checked { background: var(--mint-soft); border-color: rgba(52,212,176,0.3); }
-  .check-box {
-    width: 20px; height: 20px;
-    border-radius: 6px;
-    border: 2px solid var(--border);
-    flex-shrink: 0;
-    display: flex; align-items: center; justify-content: center;
-    transition: var(--transition);
-    font-size: 0.75rem;
-  }
-  .check-item.checked .check-box {
-    background: var(--mint);
-    border-color: var(--mint);
-    color: #fff;
-  }
-
-  /* ===== TOOLTIP ===== */
-  .tooltip-wrap { position: relative; display: inline-block; }
-  .tooltip {
-    position: absolute;
-    bottom: calc(100% + 8px);
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--navy);
-    color: #fff;
-    font-size: 0.78rem;
-    padding: 6px 12px;
-    border-radius: 8px;
-    white-space: nowrap;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.2s;
-    z-index: 10;
-  }
-  .tooltip-wrap:hover .tooltip { opacity: 1; }
+/* LOADING */
+.loverlay{display:none;position:fixed;inset:0;background:rgba(26,39,68,.45);backdrop-filter:blur(4px);z-index:200;align-items:center;justify-content:center;flex-direction:column;gap:14px}
+.loverlay.show{display:flex}
+.spinner{width:46px;height:46px;border:4px solid rgba(255,255,255,.2);border-top-color:var(--mint);border-radius:50%;animation:spin .85s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ltxt{color:#fff;font-weight:600;font-size:.92rem}
 </style>
 </head>
 <body>
 
-<div class="loading-overlay" id="loadingOverlay">
+<div class="loverlay" id="loverlay">
   <div class="spinner"></div>
-  <div class="loading-text" id="loadingText">AI가 분석 중입니다...</div>
+  <div class="ltxt" id="ltxt">AI가 분석 중입니다...</div>
 </div>
 
 <header>
-  <div class="logo">
-    <div class="logo-icon">🎓</div>
-    <span>AI 학부모 상담 도우미</span>
-  </div>
-  <div class="header-right">
-    <span class="header-badge">✨ 중학교 1학년 담임 전용</span>
-  </div>
+  <div class="logo"><div class="logo-icon">🎓</div><span>AI 학부모 상담 도우미</span></div>
+  <span class="hbadge">✨ 중학교 1학년 담임 전용</span>
 </header>
 
 <div class="app">
-  <!-- SIDEBAR -->
-  <div class="sidebar">
-    <div class="sidebar-section-label">상담 프로세스</div>
+<div class="sidebar">
+  <div class="slabel">상담 프로세스</div>
+  <button class="sbtn active" id="s0" onclick="nav(0,this)">
+    <div class="sico">📋</div><div><div>학생 정보 입력</div><div class="ssub">기본 정보 & 학습 현황</div></div>
+  </button>
+  <button class="sbtn" id="s1" onclick="nav(1,this)">
+    <div class="sico">🤖</div><div><div>AI 자동 요약</div><div class="ssub">학생 데이터 분석 결과</div></div>
+  </button>
+  <button class="sbtn" id="s2" onclick="nav(2,this)">
+    <div class="sico">💬</div><div><div>상담 시나리오</div><div class="ssub">맞춤 상담 흐름 추천</div></div>
+  </button>
+  <button class="sbtn" id="s3" onclick="nav(3,this)">
+    <div class="sico">🛡️</div><div><div>민감 상황 대응</div><div class="ssub">어려운 상황 대화 생성</div></div>
+  </button>
+  <div class="divider"></div>
+  <div class="slabel">상담 체크리스트</div>
+  <div class="checklist">
+    <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>학부모 연락처 확인</span></div>
+    <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>1학기 성적·수행평가 준비</span></div>
+    <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>출결·지각 현황 확인</span></div>
+    <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>상담 장소 예약</span></div>
+    <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>AI 요약 프린트</span></div>
+  </div>
+</div>
 
-    <button class="step-btn active" onclick="goPage(0, this)" id="step0">
-      <div class="step-icon">📋</div>
-      <div>
-        <div>학생 정보 입력</div>
-        <div style="font-size:0.75rem; font-weight:400; color:var(--text-soft); margin-top:1px;">기본 정보 & 학습 현황</div>
-      </div>
-    </button>
+<div class="main">
 
-    <button class="step-btn" onclick="goPage(1, this)" id="step1">
-      <div class="step-icon">🤖</div>
-      <div>
-        <div>AI 자동 요약</div>
-        <div style="font-size:0.75rem; font-weight:400; color:var(--text-soft); margin-top:1px;">학생 데이터 분석 결과</div>
+<!-- PAGE 0 -->
+<div class="page on" id="p0">
+  <div class="ptitle">학생 정보 입력</div>
+  <div class="psub">상담할 학생의 정보를 입력하면 AI가 맞춤 상담 자료를 생성합니다</div>
+  <div class="stats">
+    <div class="sc"><div class="snum">B+</div><div class="slb">평균 성적</div></div>
+    <div class="sc"><div class="snum">94%</div><div class="slb">출석률</div></div>
+    <div class="sc"><div class="snum">14</div><div class="slb">제출 과제</div></div>
+    <div class="sc"><div class="snum">2</div><div class="slb">미제출</div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="cico cb">👤</div><div><div class="ctitle">기본 정보</div><div class="cdesc">학생의 기본 인적사항을 입력해 주세요</div></div></div>
+    <div class="fg">
+      <div class="fgrp"><label>학생 이름</label><input id="nm" value="김민준" placeholder="예: 김민준"></div>
+      <div class="fgrp"><label>학년 / 반</label>
+        <select id="gr"><option>1학년 1반</option><option>1학년 2반</option><option>1학년 3반</option><option>1학년 4반</option><option>1학년 5반</option></select>
       </div>
-    </button>
-
-    <button class="step-btn" onclick="goPage(2, this)" id="step2">
-      <div class="step-icon">💬</div>
-      <div>
-        <div>상담 시나리오</div>
-        <div style="font-size:0.75rem; font-weight:400; color:var(--text-soft); margin-top:1px;">맞춤 상담 흐름 추천</div>
-      </div>
-    </button>
-
-    <button class="step-btn" onclick="goPage(3, this)" id="step3">
-      <div class="step-icon">🛡️</div>
-      <div>
-        <div>민감 상황 대응</div>
-        <div style="font-size:0.75rem; font-weight:400; color:var(--text-soft); margin-top:1px;">어려운 상황 대화 생성</div>
-      </div>
-    </button>
-
-    <div class="divider"></div>
-    <div class="sidebar-section-label">상담 체크리스트</div>
-
-    <div class="checklist" style="padding: 4px 8px;">
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box">✓</div>
-        <span>학부모 연락처 확인</span>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box">✓</div>
-        <span>1학기 성적 및 수행평가 준비</span>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box">✓</div>
-        <span>출결 및 지각 현황 확인</span>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box">✓</div>
-        <span>상담 장소 예약</span>
-      </div>
-      <div class="check-item" onclick="toggleCheck(this)">
-        <div class="check-box">✓</div>
-        <span>AI 요약 프린트</span>
+      <div class="fgrp"><label>학부모 성함</label><input id="pn" value="김○○ 어머니" placeholder="예: 김○○ 어머니"></div>
+      <div class="fgrp"><label>상담 유형</label>
+        <select id="ct"><option>정기 학부모 상담</option><option>학교생활 적응 상담</option><option>학습 부진 상담</option><option>교우관계 상담</option><option>진로·진학 상담</option><option>긴급 상담</option></select>
       </div>
     </div>
   </div>
-
-  <!-- MAIN CONTENT -->
-  <div class="main">
-
-    <!-- PAGE 0: 학생 정보 입력 -->
-    <div class="page active" id="page0">
-      <div class="page-title">학생 정보 입력</div>
-      <div class="page-subtitle">상담할 학생의 정보를 입력하면 AI가 분석합니다</div>
-
-      <div class="stats-row">
-        <div class="stat-card"><div class="stat-num">B+</div><div class="stat-label">평균 성적</div></div>
-        <div class="stat-card"><div class="stat-num">94%</div><div class="stat-label">출석률</div></div>
-        <div class="stat-card"><div class="stat-num">14</div><div class="stat-label">제출 과제</div></div>
-        <div class="stat-card"><div class="stat-num">2</div><div class="stat-label">미제출</div></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon blue">👤</div>
-          <div>
-            <div class="card-title">기본 정보</div>
-            <div class="card-desc">학생의 기본 인적사항을 입력해 주세요</div>
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="form-group">
-            <label>학생 이름</label>
-            <input type="text" id="studentName" placeholder="예: 김민준" value="김민준">
-          </div>
-          <div class="form-group">
-            <label>학년 / 반</label>
-            <select id="grade">
-              <option>1학년 1반</option>
-              <option>1학년 2반</option>
-              <option>1학년 3반</option>
-              <option>1학년 4반</option>
-              <option>1학년 5반</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>학부모 성함</label>
-            <input type="text" id="parentName" placeholder="예: 김○○ 어머니" value="김○○ 어머니">
-          </div>
-          <div class="form-group">
-            <label>상담 유형</label>
-            <select id="consultType">
-              <option>정기 학부모 상담</option>
-              <option>학교생활 적응 상담</option>
-              <option>학습 부진 상담</option>
-              <option>교우관계 상담</option>
-              <option>진로·진학 상담</option>
-              <option>긴급 상담</option>
-            </select>
-          </div>
+  <div class="card">
+    <div class="ch"><div class="cico cm">📊</div><div><div class="ctitle">학업 현황</div><div class="cdesc">강점·보완 과목과 학습 태도를 입력해 주세요</div></div></div>
+    <div class="fg">
+      <div class="fgrp fgf"><label>강점 과목</label>
+        <div class="tg" id="stg">
+          <div class="tag tb" onclick="tt(this,'tb')">국어</div><div class="tag" onclick="tt(this,'tb')">영어</div>
+          <div class="tag tm" onclick="tt(this,'tm')">수학</div><div class="tag" onclick="tt(this,'tb')">과학</div>
+          <div class="tag" onclick="tt(this,'tb')">사회</div><div class="tag" onclick="tt(this,'tb')">역사</div>
+          <div class="tag" onclick="tt(this,'tb')">기술·가정</div><div class="tag" onclick="tt(this,'tb')">체육</div>
+          <div class="tag" onclick="tt(this,'tb')">음악</div><div class="tag" onclick="tt(this,'tb')">미술</div>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon mint">📊</div>
-          <div>
-            <div class="card-title">학업 현황</div>
-            <div class="card-desc">각 과목별 수준과 전반적인 학업 태도를 평가해 주세요</div>
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="form-group full">
-            <label>강점 과목</label>
-            <div class="tag-group" id="strengthSubjects">
-              <div class="tag selected" onclick="toggleTag(this)">국어</div>
-              <div class="tag" onclick="toggleTag(this)">영어</div>
-              <div class="tag selected mint" onclick="toggleTag(this)">수학</div>
-              <div class="tag" onclick="toggleTag(this)">과학</div>
-              <div class="tag" onclick="toggleTag(this)">사회</div>
-              <div class="tag" onclick="toggleTag(this)">역사</div>
-              <div class="tag" onclick="toggleTag(this)">기술·가정</div>
-              <div class="tag" onclick="toggleTag(this)">체육</div>
-              <div class="tag" onclick="toggleTag(this)">음악</div>
-              <div class="tag" onclick="toggleTag(this)">미술</div>
-            </div>
-          </div>
-          <div class="form-group full">
-            <label>개선이 필요한 과목</label>
-            <div class="tag-group" id="weakSubjects">
-              <div class="tag" onclick="toggleTag(this)">국어</div>
-              <div class="tag selected rose" onclick="toggleTag(this)">영어</div>
-              <div class="tag" onclick="toggleTag(this)">수학</div>
-              <div class="tag selected rose" onclick="toggleTag(this)">과학</div>
-              <div class="tag" onclick="toggleTag(this)">사회</div>
-              <div class="tag" onclick="toggleTag(this)">역사</div>
-              <div class="tag" onclick="toggleTag(this)">기술·가정</div>
-              <div class="tag" onclick="toggleTag(this)">기타</div>
-            </div>
-          </div>
-          <div class="form-group">
-            <div class="slider-group">
-              <div class="slider-label-row">
-                <label>수업 참여도</label>
-                <span class="slider-value" id="participationVal">7 / 10</span>
-              </div>
-              <input type="range" min="1" max="10" value="7" oninput="updateSlider(this, 'participationVal')">
-            </div>
-          </div>
-          <div class="form-group">
-            <div class="slider-group">
-              <div class="slider-label-row">
-                <label>과제 완성도</label>
-                <span class="slider-value" id="homeworkVal">6 / 10</span>
-              </div>
-              <input type="range" min="1" max="10" value="6" oninput="updateSlider(this, 'homeworkVal')">
-            </div>
-          </div>
+      <div class="fgrp fgf"><label>개선이 필요한 과목</label>
+        <div class="tg" id="wtg">
+          <div class="tag" onclick="tt(this,'tr2')">국어</div><div class="tag tr2" onclick="tt(this,'tr2')">영어</div>
+          <div class="tag" onclick="tt(this,'tr2')">수학</div><div class="tag tr2" onclick="tt(this,'tr2')">과학</div>
+          <div class="tag" onclick="tt(this,'tr2')">사회</div><div class="tag" onclick="tt(this,'tr2')">역사</div>
+          <div class="tag" onclick="tt(this,'tr2')">기술·가정</div><div class="tag" onclick="tt(this,'tr2')">기타</div>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon amber">🌱</div>
-          <div>
-            <div class="card-title">생활 & 사회성</div>
-            <div class="card-desc">교우관계 및 생활 태도를 입력해 주세요</div>
-          </div>
-        </div>
-        <div class="form-grid">
-          <div class="form-group full">
-            <label>교우관계</label>
-            <div class="tag-group">
-              <div class="tag selected" onclick="toggleTagSingle(this, 'peer')">원만함</div>
-              <div class="tag" onclick="toggleTagSingle(this, 'peer')">갈등 있음</div>
-              <div class="tag" onclick="toggleTagSingle(this, 'peer')">고립 경향</div>
-              <div class="tag" onclick="toggleTagSingle(this, 'peer')">리더십 발휘</div>
-              <div class="tag" onclick="toggleTagSingle(this, 'peer')">소수 친한 친구</div>
-            </div>
-          </div>
-          <div class="form-group full">
-            <label>특이사항 / 교사 메모</label>
-            <textarea id="teacherNote" placeholder="예: 초등학교에서 중학교로 진학 후 적응 과정에서 어려움을 겪고 있음. 학부모께 전달할 사항을 자유롭게 입력하세요.">초등학교와 다른 중학교 환경에 전반적으로 잘 적응하고 있으나, 영어·과학 학습량 증가로 다소 부담을 느끼는 모습임. 수학에서 두드러진 향상을 보이고 있으며 수업 참여 의지는 높음. 자기주도 학습 습관이 아직 형성 중인 단계로 가정에서의 지원이 필요함.</textarea>
-          </div>
-        </div>
+      <div class="fgrp">
+        <label>수업 참여도</label>
+        <div class="srow"><span style="font-size:.8rem;color:var(--soft)">참여 수준</span><span class="sval" id="sv1">7 / 10</span></div>
+        <input type="range" min="1" max="10" value="7" oninput="sv1.textContent=this.value+' / 10'">
       </div>
-
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="generateSummary()">
-          ✨ AI 분석 시작하기
-        </button>
+      <div class="fgrp">
+        <label>과제 완성도</label>
+        <div class="srow"><span style="font-size:.8rem;color:var(--soft)">완성 수준</span><span class="sval" id="sv2">6 / 10</span></div>
+        <input type="range" min="1" max="10" value="6" oninput="sv2.textContent=this.value+' / 10'">
       </div>
     </div>
-
-    <!-- PAGE 1: AI 자동 요약 -->
-    <div class="page" id="page1">
-      <div class="page-title">AI 학생 분석 요약</div>
-      <div class="page-subtitle">AI가 학생 데이터를 분석하여 상담에 활용할 수 있는 요약을 생성했습니다</div>
-
-      <div class="notice notice-success">
-        💡 아래 내용을 상담 시 참고자료로 활용하거나 그대로 출력하여 사용할 수 있습니다.
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon blue">📈</div>
-          <div>
-            <div class="card-title">학업 성취도 개요</div>
-            <div class="card-desc">과목별 현황 시각화</div>
-          </div>
-        </div>
-        <div class="progress-item">
-          <div class="progress-label-row"><span>국어</span><span style="font-weight:700;">85점</span></div>
-          <div class="progress-track"><div class="progress-fill fill-blue" style="width:85%"></div></div>
-        </div>
-        <div class="progress-item">
-          <div class="progress-label-row"><span>영어</span><span style="font-weight:700; color:var(--rose)">62점 ↓</span></div>
-          <div class="progress-track"><div class="progress-fill fill-rose" style="width:62%"></div></div>
-        </div>
-        <div class="progress-item">
-          <div class="progress-label-row"><span>수학</span><span style="font-weight:700; color:var(--mint)">91점 ↑</span></div>
-          <div class="progress-track"><div class="progress-fill fill-mint" style="width:91%"></div></div>
-        </div>
-        <div class="progress-item">
-          <div class="progress-label-row"><span>과학</span><span style="font-weight:700; color:var(--rose)">70점 ↓</span></div>
-          <div class="progress-track"><div class="progress-fill fill-amber" style="width:70%"></div></div>
-        </div>
-        <div class="progress-item">
-          <div class="progress-label-row"><span>사회</span><span style="font-weight:700;">78점</span></div>
-          <div class="progress-track"><div class="progress-fill fill-blue" style="width:78%"></div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="cico ca">🌱</div><div><div class="ctitle">생활 & 사회성</div><div class="cdesc">교우관계 및 생활 태도를 입력해 주세요</div></div></div>
+    <div class="fg">
+      <div class="fgrp fgf"><label>교우관계</label>
+        <div class="tg" id="ptg">
+          <div class="tag tb" onclick="tts(this,'ptg','tb')">원만함</div>
+          <div class="tag" onclick="tts(this,'ptg','tb')">갈등 있음</div>
+          <div class="tag" onclick="tts(this,'ptg','tb')">고립 경향</div>
+          <div class="tag" onclick="tts(this,'ptg','tb')">리더십 발휘</div>
+          <div class="tag" onclick="tts(this,'ptg','tb')">소수 친한 친구</div>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon mint">🤖</div>
-          <div>
-            <div class="card-title">AI 종합 분석</div>
-          </div>
-          <div style="margin-left:auto;">
-            <button class="copy-btn" id="copyBtn0" onclick="copyText('aiSummaryText', 'copyBtn0')">📋 복사</button>
-          </div>
-        </div>
-        <div class="ai-bubble">
-          <div class="ai-label">✨ AI 분석 결과</div>
-          <div class="ai-text" id="aiSummaryText">분석 중...</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon amber">💡</div>
-          <div>
-            <div class="card-title">상담 포인트 요약</div>
-            <div class="card-desc">이번 상담에서 꼭 다룰 핵심 사항</div>
-          </div>
-        </div>
-        <div id="keyPoints"></div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-secondary" onclick="goPage(0, document.getElementById('step0'))">← 정보 수정</button>
-        <button class="btn btn-primary" onclick="generateScenarios(); goPage(2, document.getElementById('step2'))">시나리오 추천 →</button>
+      <div class="fgrp fgf"><label>교사 메모</label>
+        <textarea id="tn">초등학교와 다른 중학교 환경에 전반적으로 잘 적응하고 있으나, 영어·과학 학습량 증가로 다소 부담을 느끼는 모습임. 수학에서 두드러진 향상을 보이고 있으며 수업 참여 의지는 높음. 자기주도 학습 습관이 아직 형성 중인 단계로 가정에서의 지원이 필요함.</textarea>
       </div>
     </div>
+  </div>
+  <div class="brow"><button class="btn bprim" onclick="runAnalysis()">✨ AI 분석 시작하기</button></div>
+</div>
 
-    <!-- PAGE 2: 상담 시나리오 -->
-    <div class="page" id="page2">
-      <div class="page-title">맞춤 상담 시나리오</div>
-      <div class="page-subtitle">상황에 맞는 상담 흐름을 선택하고 AI가 생성한 대화 스크립트를 활용하세요</div>
+<!-- PAGE 1 -->
+<div class="page" id="p1">
+  <div class="ptitle">AI 학생 분석 요약</div>
+  <div class="psub">학생 데이터를 분석하여 상담에 활용할 수 있는 요약을 생성했습니다</div>
+  <div class="note ns">💡 아래 내용을 상담 시 참고자료로 활용하거나 그대로 출력하여 사용할 수 있습니다.</div>
+  <div class="card">
+    <div class="ch"><div class="cico cb">📈</div><div><div class="ctitle">학업 성취도 개요</div><div class="cdesc">과목별 현황 시각화</div></div></div>
+    <div id="pbars"></div>
+  </div>
+  <div class="card">
+    <div class="ch">
+      <div class="cico cm">🤖</div><div><div class="ctitle">AI 종합 분석</div></div>
+      <div style="margin-left:auto"><button class="cpbtn" id="cb0" onclick="cp('ait','cb0')">📋 복사</button></div>
+    </div>
+    <div class="aib"><div class="ailabel">✨ AI 분석 결과</div><div class="aitext" id="ait"></div></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="cico ca">💡</div><div><div class="ctitle">이번 상담 핵심 포인트</div></div></div>
+    <div id="kpts"></div>
+  </div>
+  <div class="brow">
+    <button class="btn bsec" onclick="nav(0,document.getElementById('s0'))">← 정보 수정</button>
+    <button class="btn bprim" onclick="nav(2,document.getElementById('s2'));lazyScript()">시나리오 추천 →</button>
+  </div>
+</div>
 
-      <div class="section-heading">시나리오 선택</div>
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+  <div class="ptitle">맞춤 상담 시나리오</div>
+  <div class="psub">상황에 맞는 상담 흐름을 선택하고 AI 대화 스크립트를 활용하세요</div>
+  <div class="slblhd">시나리오 선택</div>
+  <div class="sccard scb sel" id="sc0" onclick="pickSc(0)">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div><div class="sct">😊 긍정적 성장 중심 상담</div><div class="scd">중학교 적응 노력과 강점 과목을 먼저 칭찬하고, 보완 계획을 자연스럽게 제안하는 흐름</div></div>
+      <span style="font-size:.73rem;background:rgba(46,93,224,.1);color:var(--blue);padding:3px 9px;border-radius:20px;font-weight:700;white-space:nowrap;margin-left:10px">추천</span>
+    </div>
+  </div>
+  <div class="sccard scm" id="sc1" onclick="pickSc(1)">
+    <div class="sct">📚 학습 계획 수립 중심</div>
+    <div class="scd">중학교 1학년 과목별 현황 공유 후, 초등과 달라진 학습 방식에 맞는 가정학습 계획을 함께 세우는 흐름</div>
+  </div>
+  <div class="sccard sca" id="sc2" onclick="pickSc(2)">
+    <div class="sct">💛 정서 지원 중심 상담</div>
+    <div class="scd">중학교 입학 후 정서 변화와 교우관계를 파악하고, 전환기 적응을 가정과 연계하는 흐름</div>
+  </div>
+  <div class="sccard scr" id="sc3" onclick="pickSc(3)">
+    <div class="sct">⚠️ 문제 해결 집중 상담</div>
+    <div class="scd">학교 부적응·성적 하락·결석 등 특정 이슈를 직접 다루고 가정·학교 협력 해결책을 논의하는 흐름</div>
+  </div>
+  <div class="slblhd">AI 상담 스크립트</div>
+  <div class="card">
+    <div class="ch">
+      <div class="cico cb">💬</div><div><div class="ctitle">추천 대화 스크립트</div><div class="cdesc">실제 상담 시 참고할 수 있는 대화 예시입니다</div></div>
+      <div style="margin-left:auto"><button class="cpbtn" id="cb1" onclick="cp('sct','cb1')">📋 복사</button></div>
+    </div>
+    <div class="aib"><div class="ailabel">✨ AI 상담 스크립트</div><div class="aitext" id="sct"></div></div>
+  </div>
+  <div class="brow">
+    <button class="btn bsec" onclick="nav(1,document.getElementById('s1'))">← AI 요약</button>
+    <button class="btn bprim" onclick="nav(3,document.getElementById('s3'))">민감 대응 →</button>
+  </div>
+</div>
 
-      <div id="scenarioList">
-        <div class="scenario-card blue selected" onclick="selectScenario(this, 'positive')">
-          <div style="display:flex; justify-content:space-between; align-items:flex-start;">
-            <div>
-              <div class="scenario-title">😊 긍정적 성장 중심 상담</div>
-              <div class="scenario-desc">중학교 적응 노력과 수학 향상을 먼저 칭찬하고, 영어 보완 계획을 자연스럽게 제안하는 흐름</div>
-            </div>
-            <span style="font-size:0.75rem; background:rgba(46,93,224,0.1); color:var(--blue); padding:3px 10px; border-radius:20px; font-weight:600; white-space:nowrap; margin-left:12px;">추천</span>
-          </div>
-        </div>
-        <div class="scenario-card mint" onclick="selectScenario(this, 'academic')">
-          <div class="scenario-title">📚 학습 계획 수립 중심</div>
-          <div class="scenario-desc">중학교 1학년 과목별 현황 공유 후, 초등과 달라진 학습 방식에 맞는 가정학습 계획을 함께 세우는 흐름</div>
-        </div>
-        <div class="scenario-card amber" onclick="selectScenario(this, 'emotional')">
-          <div class="scenario-title">💛 정서 지원 중심 상담</div>
-          <div class="scenario-desc">중학교 입학 후 정서 변화와 교우관계를 파악하고, 전환기 적응을 가정과 연계하는 흐름</div>
-        </div>
-        <div class="scenario-card rose" onclick="selectScenario(this, 'urgent')">
-          <div class="scenario-title">⚠️ 문제 해결 집중 상담</div>
-          <div class="scenario-desc">학교 부적응, 성적 하락, 결석 등 특정 이슈를 직접 다루고 가정·학교 협력 해결책을 논의하는 흐름</div>
-        </div>
-      </div>
-
-      <div class="section-heading">AI 상담 스크립트</div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon blue">💬</div>
-          <div>
-            <div class="card-title">추천 대화 스크립트</div>
-            <div class="card-desc">실제 상담 시 참고할 수 있는 대화 예시입니다</div>
-          </div>
-          <div style="margin-left:auto;">
-            <button class="copy-btn" id="copyBtn1" onclick="copyText('scriptText', 'copyBtn1')">📋 복사</button>
-          </div>
-        </div>
-        <div class="ai-bubble">
-          <div class="ai-label">✨ AI 상담 스크립트</div>
-          <div class="ai-text" id="scriptText">시나리오를 선택하면 스크립트가 생성됩니다...</div>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-secondary" onclick="goPage(1, document.getElementById('step1'))">← AI 요약</button>
-        <button class="btn btn-primary" onclick="goPage(3, document.getElementById('step3'))">민감 대응 →</button>
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+  <div class="ptitle">민감 상황 대응 문장 생성</div>
+  <div class="psub">어려운 상황에서 사용할 수 있는 전문적이고 공감적인 표현을 제안합니다</div>
+  <div class="note nw">⚠️ 민감한 상황일수록 공감과 경청을 먼저 표현하는 것이 중요합니다. 제안 문장을 참고하되 상황에 맞게 조율하세요.</div>
+  <div class="card">
+    <div class="ch"><div class="cico cr">🛡️</div><div><div class="ctitle">상황 선택</div><div class="cdesc">대응 문장이 필요한 상황을 선택해 주세요</div></div></div>
+    <div id="chips">
+      <div class="chip cdanger" onclick="pickSit(this,'grade_drop')">📉 성적 급락</div>
+      <div class="chip cdanger" onclick="pickSit(this,'absent')">🚫 잦은 결석</div>
+      <div class="chip cwarn" onclick="pickSit(this,'bully')">😔 학교폭력 의심</div>
+      <div class="chip cwarn" onclick="pickSit(this,'phone')">📱 스마트폰 과의존</div>
+      <div class="chip cwarn" onclick="pickSit(this,'home')">🏠 가정환경 문제</div>
+      <div class="chip cneutral" onclick="pickSit(this,'refusal')">😤 학부모 방어적 태도</div>
+      <div class="chip cneutral" onclick="pickSit(this,'special')">🌟 학습 지원 필요성</div>
+      <div class="chip cneutral" onclick="pickSit(this,'adapt')">🏫 학교 부적응</div>
+      <div class="chip cneutral" onclick="pickSit(this,'other')">✏️ 직접 입력</div>
+    </div>
+    <div id="cwrap" style="display:none;margin-top:12px">
+      <input type="text" id="cinp" placeholder="상황을 직접 설명해 주세요..." style="width:100%">
+      <div style="margin-top:8px;text-align:right"><button class="btn bprim" style="padding:8px 18px;font-size:.82rem" onclick="runCustom()">생성하기</button></div>
+    </div>
+  </div>
+  <div class="card" id="sitcard" style="display:none">
+    <div class="ch">
+      <div class="cico cr">💬</div><div><div class="ctitle">AI 대응 문장 제안</div></div>
+      <div style="margin-left:auto;display:flex;gap:7px">
+        <button class="cpbtn" id="cb2" onclick="cp('sitt','cb2')">📋 복사</button>
+        <button class="btn bsec" style="padding:6px 13px;font-size:.78rem" onclick="regen()">🔄 다른 표현</button>
       </div>
     </div>
-
-    <!-- PAGE 3: 민감 상황 대응 -->
-    <div class="page" id="page3">
-      <div class="page-title">민감 상황 대응 문장 생성</div>
-      <div class="page-subtitle">어려운 상황에서 사용할 수 있는 전문적이고 공감적인 표현을 AI가 제안합니다</div>
-
-      <div class="notice notice-warning">
-        ⚠️ 민감한 상황일수록 공감과 경청을 먼저 표현하는 것이 중요합니다. AI 제안 문장을 참고하되, 상황에 맞게 조율하세요.
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon rose">🛡️</div>
-          <div>
-            <div class="card-title">상황 선택</div>
-            <div class="card-desc">대응 문장이 필요한 상황을 선택해 주세요</div>
-          </div>
-        </div>
-        <div style="display:flex; flex-wrap:wrap; gap:4px;">
-          <div class="sensitive-chip chip-danger" onclick="selectSituation(this, 'grade_drop')">📉 성적 급락</div>
-          <div class="sensitive-chip chip-danger" onclick="selectSituation(this, 'absent')">🚫 잦은 결석</div>
-          <div class="sensitive-chip chip-warning" onclick="selectSituation(this, 'bully')">😔 학교폭력 의심</div>
-          <div class="sensitive-chip chip-warning" onclick="selectSituation(this, 'phone')">📱 스마트폰 중독</div>
-          <div class="sensitive-chip chip-warning" onclick="selectSituation(this, 'home')">🏠 가정환경 문제</div>
-          <div class="sensitive-chip chip-neutral" onclick="selectSituation(this, 'refusal')">😤 학부모 방어적 태도</div>
-          <div class="sensitive-chip chip-neutral" onclick="selectSituation(this, 'special')">🌟 특수교육 필요성</div>
-          <div class="sensitive-chip chip-neutral" onclick="selectSituation(this, 'other')">✏️ 직접 입력</div>
-        </div>
-        <div id="customSituationWrap" style="display:none; margin-top:14px;">
-          <input type="text" id="customSituation" placeholder="상황을 직접 설명해 주세요..." style="width:100%;">
-        </div>
-      </div>
-
-      <div class="card" id="sensitiveOutput" style="display:none;">
-        <div class="card-header">
-          <div class="card-icon rose">💬</div>
-          <div>
-            <div class="card-title">AI 대응 문장 제안</div>
-          </div>
-          <div style="margin-left:auto; display:flex; gap:8px;">
-            <button class="copy-btn" id="copyBtn2" onclick="copyText('sensitiveText', 'copyBtn2')">📋 복사</button>
-            <button class="btn btn-secondary" style="padding:6px 14px; font-size:0.8rem;" onclick="regenerateSensitive()">🔄 재생성</button>
-          </div>
-        </div>
-        <div class="ai-bubble">
-          <div class="ai-label">🛡️ AI 대응 문장</div>
-          <div class="ai-text" id="sensitiveText"></div>
-        </div>
-
-        <div class="section-heading" style="margin-top:16px;">주의사항</div>
-        <div id="sensitiveWarnings"></div>
-      </div>
-
-      <div class="card">
-        <div class="card-header">
-          <div class="card-icon mint">✅</div>
-          <div>
-            <div class="card-title">상담 마무리 체크</div>
-            <div class="card-desc">상담 후 후속 조치를 확인하세요</div>
-          </div>
-        </div>
-        <div class="checklist">
-          <div class="check-item" onclick="toggleCheck(this)">
-            <div class="check-box">✓</div>
-            <span>학부모 연락처 및 선호 연락 방법 확인</span>
-          </div>
-          <div class="check-item" onclick="toggleCheck(this)">
-            <div class="check-box">✓</div>
-            <span>다음 상담 일정 합의</span>
-          </div>
-          <div class="check-item" onclick="toggleCheck(this)">
-            <div class="check-box">✓</div>
-            <span>가정에서 지원할 사항 안내 (중학교 생활 적응 포함)</span>
-          </div>
-          <div class="check-item" onclick="toggleCheck(this)">
-            <div class="check-box">✓</div>
-            <span>상담 일지 기록 완료</span>
-          </div>
-          <div class="check-item" onclick="toggleCheck(this)">
-            <div class="check-box">✓</div>
-            <span>필요시 Wee클래스·전문 기관 연계 안내</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="btn-row">
-        <button class="btn btn-secondary" onclick="goPage(2, document.getElementById('step2'))">← 시나리오</button>
-        <button class="btn btn-mint" onclick="alert('상담 준비가 완료되었습니다! 성공적인 상담이 되기를 바랍니다. 🎉')">
-          🎓 상담 준비 완료!
-        </button>
-      </div>
+    <div class="aib"><div class="ailabel">🛡️ AI 대응 문장</div><div class="aitext" id="sitt"></div></div>
+    <div id="sitwarn" style="margin-top:12px"></div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="cico cm">✅</div><div><div class="ctitle">상담 마무리 체크</div><div class="cdesc">상담 후 후속 조치를 확인하세요</div></div></div>
+    <div class="checklist">
+      <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>학부모 연락처 및 선호 연락 방법 확인</span></div>
+      <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>다음 상담 일정 합의</span></div>
+      <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>가정 지원 사항 안내 (중학교 생활 적응 포함)</span></div>
+      <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>상담 일지 기록 완료</span></div>
+      <div class="ci" onclick="chk(this)"><div class="cbox">✓</div><span>필요시 Wee클래스·전문 기관 연계 안내</span></div>
     </div>
+  </div>
+  <div class="brow">
+    <button class="btn bsec" onclick="nav(2,document.getElementById('s2'))">← 시나리오</button>
+    <button class="btn bmint" onclick="done()">🎓 상담 준비 완료!</button>
+  </div>
+</div>
 
-  </div><!-- /main -->
+</div><!-- /main -->
 </div><!-- /app -->
 
 <script>
-// ===== NAVIGATION =====
-function goPage(idx, btn) {
-  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.step-btn').forEach(b => b.classList.remove('active'));
-  document.getElementById('page' + idx).classList.add('active');
+/* ─── NAVIGATION ─── */
+function nav(idx, btn) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.sbtn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('p'+idx).classList.add('on');
   btn.classList.add('active');
-  // animate progress bars on page 1
-  if(idx === 1) {
-    setTimeout(() => {
-      document.querySelectorAll('.progress-fill').forEach(f => {
-        const w = f.style.width;
-        f.style.width = '0%';
-        setTimeout(() => f.style.width = w, 50);
-      });
-    }, 100);
-  }
+  if(idx===1) setTimeout(animBars, 150);
 }
 
-// ===== TAG TOGGLE =====
-function toggleTag(el) {
-  el.classList.toggle('selected');
-  if(el.classList.contains('selected') && !el.classList.contains('mint') && !el.classList.contains('rose') && !el.classList.contains('amber')) {
-    el.classList.add('selected');
-  }
+/* ─── TAG HELPERS ─── */
+function tt(el, cls) { el.classList.toggle(cls); }
+function tts(el, gid, cls) {
+  document.getElementById(gid).querySelectorAll('.tag').forEach(t=>t.classList.remove('tb','tm','tr2'));
+  el.classList.add(cls);
 }
-function toggleTagSingle(el, group) {
-  const siblings = el.parentElement.querySelectorAll('.tag');
-  siblings.forEach(s => s.classList.remove('selected'));
-  el.classList.add('selected');
-}
+function chk(el){ el.classList.toggle('done'); }
 
-// ===== SLIDER =====
-function updateSlider(input, valId) {
-  document.getElementById(valId).textContent = input.value + ' / 10';
+/* ─── COPY ─── */
+async function cp(id, bid) {
+  try { await navigator.clipboard.writeText(document.getElementById(id).innerText); } catch(e){}
+  const b=document.getElementById(bid); const o=b.textContent;
+  b.textContent='✅ 복사됨'; b.classList.add('copied');
+  setTimeout(()=>{b.textContent=o;b.classList.remove('copied');},2000);
 }
 
-// ===== CHECK =====
-function toggleCheck(el) {
-  el.classList.toggle('checked');
-}
+/* ─── LOADING ─── */
+function showL(t){ document.getElementById('ltxt').textContent=t||'AI가 생성 중입니다...'; document.getElementById('loverlay').classList.add('show'); }
+function hideL(){ document.getElementById('loverlay').classList.remove('show'); }
 
-// ===== COPY =====
-async function copyText(id, btnId) {
-  const text = document.getElementById(id).innerText;
-  await navigator.clipboard.writeText(text);
-  const btn = document.getElementById(btnId);
-  btn.textContent = '✅ 복사됨';
-  btn.classList.add('copied');
-  setTimeout(() => { btn.textContent = '📋 복사'; btn.classList.remove('copied'); }, 2000);
-}
-
-// ===== LOADING =====
-function showLoading(text) {
-  document.getElementById('loadingText').textContent = text || 'AI가 분석 중입니다...';
-  document.getElementById('loadingOverlay').classList.add('show');
-}
-function hideLoading() {
-  document.getElementById('loadingOverlay').classList.remove('show');
-}
-
-// ===== CALL AI API =====
-async function callClaude(prompt) {
-  const response = await fetch("https://api.anthropic.com/v1/messages", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      model: "claude-sonnet-4-5",
-      max_tokens: 1000,
-      messages: [{ role: "user", content: prompt }]
-    })
-  });
-  if (!response.ok) throw new Error('API 오류: ' + response.status);
-  const data = await response.json();
-  if (data.error) throw new Error(data.error.message);
-  return data.content?.[0]?.text || '응답 생성에 실패했습니다.';
-}
-
-// ===== GENERATE SUMMARY =====
-async function generateSummary() {
-  const name = document.getElementById('studentName').value || '학생';
-  const grade = document.getElementById('grade').value;
-  const consultType = document.getElementById('consultType').value;
-  const note = document.getElementById('teacherNote').value;
-
-  // collect selected strength/weak subjects
-  const strengths = [...document.querySelectorAll('#strengthSubjects .tag.selected')].map(t=>t.textContent).join(', ') || '해당 없음';
-  const weaks = [...document.querySelectorAll('#weakSubjects .tag.selected')].map(t=>t.textContent).join(', ') || '해당 없음';
-
-  showLoading('AI가 학생 데이터를 분석하고 있습니다...');
-  goPage(1, document.getElementById('step1'));
-
-  const prompt = `당신은 중학교 1학년 담임교사의 학부모 상담을 돕는 전문 교육 상담 도우미입니다.
-아래 학생 정보를 바탕으로 학부모 상담 종합 요약을 한국어로 작성해 주세요.
-
-학생명: ${name}
-학년/반: 중학교 ${grade}
-상담유형: ${consultType}
-강점과목: ${strengths}
-보완필요 과목: ${weaks}
-교사 메모: ${note}
-
-다음 세 가지를 자연스러운 문단 형식으로 작성하세요 (총 250자 이내):
-1. 중학교 1학년으로서 학생의 현재 강점과 긍정적인 면 (1-2문장)
-2. 초중학교 전환기의 어려움을 감안하여 보완이 필요한 부분 (1-2문장, 비판 없이 건설적으로)
-3. 가정에서 실천할 수 있는 구체적 지원 방법 1가지
-
-학부모께 직접 전달하는 따뜻하고 전문적인 담임교사 톤으로 작성하세요.`;
-
-  try {
-    const result = await callClaude(prompt);
-    document.getElementById('aiSummaryText').textContent = result;
-
-    // Dynamic key points based on inputs
-    document.getElementById('keyPoints').innerHTML = `
-      <div style="display:flex; flex-direction:column; gap:8px;">
-        <div style="display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgba(52,212,176,0.07); border-radius:10px; border:1px solid rgba(52,212,176,0.2);">
-          <span style="font-size:1.1rem;">✅</span>
-          <span style="font-size:0.88rem;"><strong>강점 강조:</strong> ${strengths} 과목 성취, 수업 참여 의지</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgba(240,78,110,0.06); border-radius:10px; border:1px solid rgba(240,78,110,0.15);">
-          <span style="font-size:1.1rem;">📌</span>
-          <span style="font-size:0.88rem;"><strong>우선 과제:</strong> ${weaks} 보완 계획 논의</span>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px; padding:10px 14px; background:rgba(245,166,35,0.07); border-radius:10px; border:1px solid rgba(245,166,35,0.2);">
-          <span style="font-size:1.1rem;">🏫</span>
-          <span style="font-size:0.88rem;"><strong>전환기 지원:</strong> 중학교 생활 적응 가정 연계 방안</span>
-        </div>
-      </div>`;
-  } catch(e) {
-    document.getElementById('aiSummaryText').textContent = 'AI 분석 중 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.\n\n(' + e.message + ')';
-  }
-  hideLoading();
-}
-
-// ===== SCENARIO =====
-let currentScenario = 'positive';
-function selectScenario(el, type) {
-  document.querySelectorAll('.scenario-card').forEach(c => c.classList.remove('selected'));
-  el.classList.add('selected');
-  currentScenario = type;
-  generateScenarios();
-}
-
-async function generateScenarios() {
-  const name = document.getElementById('studentName').value || '학생';
-  showLoading('상담 스크립트를 생성하고 있습니다...');
-
-  const scenarioDesc = {
-    positive: '수학 향상을 먼저 칭찬하고 중학교 1학년 적응을 격려하며 영어 보완 계획을 자연스럽게 이어가는 긍정적 성장 중심',
-    academic: '중학교 1학년 과목별 현황을 공유하고 초등 학습 방식과의 차이를 설명하며 구체적인 가정학습 계획을 함께 수립하는',
-    emotional: '중학교 입학 후 정서 변화와 교우관계를 파악하고 가정과 연계하는 공감 중심의',
-    urgent: '성적 하락 또는 학교생활 적응 이슈를 직접 다루며 가정과 학교가 함께 해결책을 논의하는'
+/* ─── GET DATA ─── */
+function D() {
+  return {
+    name:  document.getElementById('nm').value.trim()||'학생',
+    grade: document.getElementById('gr').value,
+    parent:document.getElementById('pn').value.trim()||'학부모님',
+    ctype: document.getElementById('ct').value,
+    note:  document.getElementById('tn').value.trim(),
+    str:  [...document.querySelectorAll('#stg .tag.tb,#stg .tag.tm')].map(t=>t.textContent),
+    weak: [...document.querySelectorAll('#wtg .tag.tr2')].map(t=>t.textContent),
+    peer: document.querySelector('#ptg .tag.tb')?.textContent||'원만함',
+    part: parseInt(document.getElementById('sv1').textContent)||7,
+    hw:   parseInt(document.getElementById('sv2').textContent)||6
   };
-
-  const prompt = `당신은 경험 많은 중학교 1학년 담임교사입니다.
-학생 이름: ${name}
-학년: 중학교 1학년
-상담 유형: ${scenarioDesc[currentScenario]} 상담
-
-아래 형식으로 실제 학부모 상담 대화 스크립트를 한국어로 작성해 주세요 (400자 이내):
-
-[시작] 환영 인사 및 상담 분위기 조성 (중학교 1학년 담임 관점)
-[본론] 핵심 상담 내용 2-3가지 (초중 전환기 특성 반영)
-[마무리] 가정과의 협력 제안 및 따뜻한 마무리
-
-교사(T): 형식으로, 실제로 말할 수 있는 자연스럽고 따뜻한 문장으로 작성하세요.`;
-
-  try {
-    const result = await callClaude(prompt);
-    document.getElementById('scriptText').textContent = result;
-  } catch(e) {
-    document.getElementById('scriptText').textContent = '스크립트 생성 중 오류가 발생했습니다.\n(' + e.message + ')';
-  }
-  hideLoading();
 }
 
-// ===== SENSITIVE SITUATIONS =====
-const situationLabels = {
-  grade_drop: '성적 급락 상황',
-  absent: '잦은 결석 상황',
-  bully: '학교폭력 의심 상황',
-  phone: '스마트폰 과의존 상황',
-  home: '가정환경 문제 상황',
-  refusal: '학부모 방어적 태도 상황',
-  special: '특수교육 필요성 논의',
-  other: '기타 상황'
+/* ─── SCORES ─── */
+const SCORES={'국어':82,'영어':63,'수학':91,'과학':71,'사회':78,'역사':75};
+
+/* ─── PROGRESS BARS ─── */
+function animBars(){
+  const d=D();
+  let html='';
+  Object.entries(SCORES).forEach(([s,sc])=>{
+    const isW=d.weak.includes(s), isS=d.str.includes(s);
+    const cls=isW?'prose':isS?'pmint':'pblue';
+    const badge=isW?`<span style="font-size:.7rem;color:var(--rose);font-weight:700"> ↓</span>`:isS?`<span style="font-size:.7rem;color:var(--mint);font-weight:700"> ↑</span>`:'';
+    html+=`<div class="pi"><div class="plr"><span>${s}${badge}</span><span style="font-weight:700;color:${isW?'var(--rose)':isS?'var(--mint)':'var(--text)'}">${sc}점</span></div><div class="pt"><div class="pf ${cls}" id="pf${s}"></div></div></div>`;
+  });
+  document.getElementById('pbars').innerHTML=html;
+  setTimeout(()=>{Object.entries(SCORES).forEach(([s,sc])=>{const e=document.getElementById('pf'+s);if(e)e.style.width=sc+'%';});},80);
+}
+
+/* ─── TYPEWRITER ─── */
+function tw(id, text, spd) {
+  const el=document.getElementById(id); el.textContent=''; let i=0;
+  (function t(){if(i<text.length){el.textContent+=text[i++];setTimeout(t,spd);}})();
+}
+
+/* ─── SUMMARY BUILDER ─── */
+function buildSum(d) {
+  const s=d.str.length?d.str.join(', '):'여러 과목';
+  const w=d.weak.length?d.weak.join(', '):'일부 과목';
+  const pl=d.part>=8?'매우 높고':d.part>=6?'양호하며':'보통 수준이며';
+  const hl=d.hw>=8?'꾸준히 잘 완성하고 있습니다':d.hw>=6?'대체로 잘 제출하고 있습니다':'다소 불규칙한 편입니다';
+  return `${d.name} 학생은 중학교 1학년으로 전환하는 시기에 전반적으로 성실하게 학교생활에 임하고 있습니다.
+
+특히 ${s} 과목에서 두드러진 역량을 발휘하고 있으며, 수업 참여도가 ${pl} 학습 의지가 높은 학생입니다. 과제 제출 면에서는 ${hl}.
+
+${w} 과목의 경우 초등학교와 달라진 중학교 교육과정의 특성상 학습 부담을 다소 느끼고 있는 것으로 파악됩니다. 이 부분은 학교에서도 지속적으로 관심을 기울이고 있으며, 가정에서의 꾸준한 격려와 학습 환경 조성이 큰 힘이 될 것입니다.
+
+교우관계는 ${d.peer} 상태이며, 학교 적응 면에서는 긍정적인 모습을 보이고 있습니다.${d.note?'\n\n[담임 메모] '+d.note.substring(0,80)+(d.note.length>80?'...':''):''}`;
+}
+
+/* ─── RUN ANALYSIS ─── */
+function runAnalysis(){
+  const d=D();
+  showL('AI가 학생 데이터를 분석하고 있습니다...');
+  nav(1, document.getElementById('s1'));
+  setTimeout(()=>{
+    tw('ait', buildSum(d), 13);
+    const s=d.str.length?d.str.join('·'):'강점 과목';
+    const w=d.weak.length?d.weak.join('·'):'보완 과목';
+    document.getElementById('kpts').innerHTML=
+      `<div class="kpi kpg"><span style="font-size:1rem">✅</span><span><strong>강점 강조:</strong> ${s} 성취 및 수업 참여 의지 — 먼저 긍정적으로 공유하세요</span></div>
+       <div class="kpi kpr"><span style="font-size:1rem">📌</span><span><strong>우선 과제:</strong> ${w} 보완 계획 — 초중 전환기 특성을 감안해 부담 없이 제안하세요</span></div>
+       <div class="kpi kpa"><span style="font-size:1rem">🏫</span><span><strong>가정 연계:</strong> 자기주도 학습 습관 형성 — 가정에서 실천할 수 있는 구체적 방법을 함께 논의하세요</span></div>`;
+    hideL();
+  }, 900);
+}
+
+/* ─── SCRIPTS ─── */
+const SCRIPTS=[
+  d=>`[시작]\nT: "${d.parent}, 오늘 바쁘신 중에 시간 내주셔서 정말 감사합니다. 저는 ${d.name} 학생의 담임입니다. 먼저 ${d.name} 학생이 중학교에 잘 적응하고 있다는 좋은 소식부터 전해드리고 싶어요.\n\n[본론]\nT: "특히 ${d.str.length?d.str[0]:'수학'}에서 눈에 띄는 성장을 보여주고 있고, 수업 시간에도 적극적으로 참여하는 모습이 인상적입니다. 담임으로서 정말 뿌듯하게 지켜보고 있습니다."\n\nT: "${d.weak.length?d.weak[0]:'영어'} 과목은 중학교에서 내용이 심화되다 보니 조금 어려워하는 것 같습니다. 가정에서 하루 10~15분씩 꾸준히 복습하는 습관을 만들어 주시면 큰 도움이 될 것 같습니다."\n\n[마무리]\nT: "${d.name} 학생은 충분히 잘 해낼 수 있는 학생입니다. 앞으로 궁금하신 점이나 변화가 생기시면 언제든지 연락 주세요. 함께 잘 키워나가겠습니다."`,
+  d=>`[시작]\nT: "${d.parent}, 안녕하세요. 오늘 상담에 와주셔서 감사합니다. 오늘은 ${d.name} 학생의 학습 현황을 공유드리고, 가정에서 함께 실천할 수 있는 계획을 같이 세워보고 싶어서 모셨습니다.\n\n[본론]\nT: "중학교 1학년은 초등학교와 과목 수도 많아지고 내용도 깊어지는 시기라 많은 학생들이 처음에 당황하기도 합니다. ${d.name} 학생도 ${d.weak.length?d.weak.join(', '):'일부 과목'}에서 다소 어려움을 느끼고 있는 것 같습니다."\n\nT: "구체적으로 제안드리면, 주중 저녁 30분을 '복습 시간'으로 정해 그날 배운 내용을 한 번씩 읽어보는 것만으로도 많이 달라집니다. 학교에서는 방과 후 보충 프로그램도 활용해 볼 수 있습니다."\n\n[마무리]\nT: "오늘 말씀 나눈 계획대로 조금만 응원해 주시면 ${d.name} 학생이 분명 좋아질 거라 믿습니다."`,
+  d=>`[시작]\nT: "${d.parent}, 와주셔서 감사합니다. 오늘은 성적 이야기보다 ${d.name} 학생이 학교에서 어떻게 지내는지, 마음은 어떤지에 대해 이야기 나눠보고 싶었습니다.\n\n[본론]\nT: "중학교에 오면서 환경이 많이 바뀌었잖아요. ${d.name} 학생이 친구들과는 잘 어울리고, 밝게 생활하고 있습니다. 그래도 때로는 새로운 환경이 낯설고 피곤할 수 있거든요."\n\nT: "혹시 요즘 집에서는 어떤가요? 학교 이야기를 많이 하는 편인지, 스트레스를 받는 기색은 없는지 여쭤봐도 될까요?"\n\n[마무리]\nT: "가정과 학교가 서로 소통하면서 ${d.name} 학생을 함께 지켜보는 것이 가장 중요한 것 같습니다. 작은 변화라도 느끼시면 편하게 연락 주세요."`,
+  d=>`[시작]\nT: "${d.parent}, 먼저 오늘 시간 내주셔서 정말 감사합니다. 제가 연락드린 건 ${d.name} 학생을 걱정하는 마음에서였고, 함께 좋은 방법을 찾고 싶었기 때문입니다.\n\n[본론]\nT: "최근 ${d.name} 학생이 ${d.weak.length?d.weak.join(', '):'일부 과목'}에서 어려움을 겪고 있고, 수업 집중도도 조금 떨어진 것 같아 말씀드리게 됐습니다."\n\nT: "지금 바로 해결해야 할 큰 문제라기보다는, 초기에 함께 관심을 갖고 대응하면 충분히 나아질 수 있는 상황입니다. 가정에서는 어떤 부분에서 도움을 주실 수 있을지 여쭤봐도 될까요?"\n\n[마무리]\nT: "${d.name} 학생이 이 시기를 잘 넘길 수 있도록 학교와 가정이 함께 힘을 합쳐 주시면 정말 감사하겠습니다."`
+];
+
+/* ─── SCENARIO ─── */
+let curSc=0;
+function lazyScript(){ if(!document.getElementById('sct').textContent.trim()) renderScript(0); }
+function pickSc(idx){
+  curSc=idx;
+  document.querySelectorAll('.sccard').forEach((c,i)=>c.classList.toggle('sel',i===idx));
+  showL('상담 스크립트를 생성하고 있습니다...');
+  setTimeout(()=>{ renderScript(idx); hideL(); }, 700);
+}
+function renderScript(idx){
+  const d=D(); tw('sct', SCRIPTS[idx](d), 10);
+}
+
+/* ─── SITUATIONS ─── */
+const SITS={
+  grade_drop:{
+    t:n=>`1. 공감 표현\n"최근 성적 변화에 많이 놀라고 걱정되셨을 것 같습니다. 학부모님의 마음이 충분히 이해됩니다."\n\n2. 상황 전달\n"중학교 1학년은 학습량·깊이가 크게 달라지는 시기라, 적응 과정에서 성적 변동이 나타나는 경우가 많습니다. ${n} 학생의 경우 이는 의욕 부족이 아니라 학습 방법 전환이 아직 이루어지지 않은 것으로 보입니다."\n\n3. 협력 제안\n"학교에서는 방과후 보충 지도를 더 자주 진행하겠습니다. 가정에서는 하루 30분 복습 시간을 정해주시면 큰 도움이 됩니다. 2~3주 후 경과를 공유드리겠습니다."`,
+    w:'📌 중학교 1학년은 학습량이 급격히 증가하는 시기입니다. 성적 하락 원인을 단정짓지 말고, 적응 과정임을 함께 고려하세요.'
+  },
+  absent:{
+    t:n=>`1. 공감 표현\n"자주 결석하게 된 데는 분명 이유가 있을 거라 생각합니다. 어떤 상황인지 먼저 여쭤봐도 될까요?"\n\n2. 상황 전달\n"${n} 학생이 최근 몇 차례 결석이 있었고, 이 부분이 학습과 교우관계에 영향을 줄 수 있어 말씀드리게 됐습니다. 판단보다는 어떤 어려움을 겪고 있는지 파악하는 것이 우선이라 생각합니다."\n\n3. 협력 제안\n"학교에서는 복귀 후 적응을 돕기 위해 담임이 개별 지원을 하겠습니다. 혹시 학교에 오기 어려운 특별한 이유가 있다면 함께 해결책을 찾아보면 좋겠습니다."`,
+    w:'📌 결석 이유를 먼저 경청하세요. 중학교 초기에는 학교 적응 어려움이 결석으로 나타날 수 있습니다.'
+  },
+  bully:{
+    t:n=>`1. 공감 표현\n"이런 이야기를 드리게 되어 학부모님도 많이 놀라고 당황스러우실 것 같습니다. 차분하게 함께 이야기 나눠주셔서 감사합니다."\n\n2. 상황 전달\n"학교에서 ${n} 학생과 관련하여 몇 가지 우려되는 상황을 관찰하게 되었습니다. 아직 확인이 필요한 단계이지만, 학부모님께 먼저 알려드리고 함께 상황을 파악하는 것이 중요하다고 판단했습니다."\n\n3. 협력 제안\n"학교폭력 관련 사안은 공식 절차에 따라 학교폭력 전담기구를 통해 투명하게 처리됩니다. Wee클래스 상담사와도 연계하여 학생의 정서적 지원을 병행하겠습니다."`,
+    w:'📌 학교폭력 관련 내용은 반드시 공식 절차(학교폭력 신고, 전담기구 연계)를 안내해야 합니다. 담임 단독으로 해결하려 하지 마세요.'
+  },
+  phone:{
+    t:n=>`1. 공감 표현\n"요즘 스마트폰 문제로 고민하시는 학부모님이 정말 많습니다. 어떻게 해야 할지 막막하셨을 것 같습니다."\n\n2. 상황 전달\n"${n} 학생이 수업 중 스마트폰에 집중하는 모습이 자주 관찰되고 있습니다. 학습 집중도와 교우관계에도 영향을 줄 수 있어 가정과 함께 방향을 맞추고 싶었습니다."\n\n3. 협력 제안\n"학교에서는 수업 중 스마트폰 보관 규칙을 적용하고 있습니다. 가정에서도 식사 시간·취침 전 스마트폰 없는 시간대를 정해 주시면, 학교와 가정이 일관된 환경을 만들 수 있습니다."`,
+    w:'📌 중학생의 스마트폰 사용은 금지보다 가정·학교가 일관된 규칙을 함께 세우는 것이 가장 효과적입니다.'
+  },
+  home:{
+    t:n=>`1. 공감 표현\n"말씀 주시기 쉽지 않으셨을 텐데, 솔직하게 이야기 나눠주셔서 감사합니다. 어떤 상황이든 학부모님의 입장에서 최선을 다하고 계신다는 것을 잘 알고 있습니다."\n\n2. 상황 전달\n"학교에서 ${n} 학생을 관찰하면서, 최근 정서적으로 다소 힘들어 보이는 모습이 있었습니다. 가정 상황과 연관이 있을 수 있다고 생각하여 조심스럽게 여쭤보고 싶었습니다."\n\n3. 협력 제안\n"학교 내 Wee클래스 전문 상담사를 통해 학생과 학부모님 모두 지원받으실 수 있습니다. 부담 없이 연계해 드릴 수 있으니 원하신다면 안내해 드리겠습니다."`,
+    w:'📌 가정환경은 매우 민감한 주제입니다. 충분한 공감 후, 필요 시 교육복지사나 Wee클래스 등 전문기관을 연계하세요.'
+  },
+  refusal:{
+    t:n=>`1. 공감 표현\n"학부모님이 ${n} 학생을 누구보다 잘 아시고, 아이를 위해 최선을 다하고 계신다는 것을 잘 압니다. 오늘 말씀드리는 것도 그 마음에서 함께 힘을 모으고 싶어서입니다."\n\n2. 상황 전달\n"제가 말씀드린 부분이 불편하게 들리셨다면 사과드립니다. 담임으로서 학생에게 좋은 방향을 함께 찾고 싶은 마음에서 드린 말씀이었습니다."\n\n3. 협력 제안\n"오늘 바로 결론을 내리지 않으셔도 됩니다. 한 번 더 생각해 보시고, 언제든 편한 시간에 연락 주시면 다시 이야기 나눌 수 있습니다."`,
+    w:'📌 방어적 태도의 이면에는 불안이나 걱정이 있을 수 있습니다. 판단 없이 경청하고, 공통 목표(학생의 성장)를 강조하세요.'
+  },
+  special:{
+    t:n=>`1. 공감 표현\n"오늘 드릴 말씀이 처음에는 당황스러우실 수도 있습니다. 먼저 ${n} 학생을 위한 더 많은 지원 방법을 안내드리고 싶은 마음에서 시작된 이야기임을 이해해 주세요."\n\n2. 상황 전달\n"${n} 학생이 수업 중 특정 영역에서 또래보다 어려움을 보이는 부분이 있어, 좀 더 전문적인 지원이 도움이 될 수 있겠다는 생각을 했습니다. 이것은 능력의 문제가 아니라, 학생에게 맞는 방법을 찾는 과정입니다."\n\n3. 협력 제안\n"학교 내 Wee클래스 상담사, 특수교육 지원센터와 연계하면 다양한 방법으로 지원받으실 수 있습니다. 부담 없이 한 번 상담받아 보시는 것부터 시작하면 어떨까요?"`,
+    w:'📌 학습 지원 필요성 제안 시 부모의 감정을 충분히 배려하세요. Wee클래스·교육복지 등 학교 내 지원 옵션을 먼저 안내하는 것이 좋습니다.'
+  },
+  adapt:{
+    t:n=>`1. 공감 표현\n"중학교에 처음 올라오면서 환경이 많이 달라지다 보니, ${n} 학생도 학부모님도 걱정이 크셨을 것 같습니다."\n\n2. 상황 전달\n"${n} 학생이 중학교 생활에 적응하는 과정에서 다소 어려움을 보이고 있습니다. 교우관계나 수업 방식의 변화에 아직 익숙해지는 중인 것 같습니다. 이는 많은 1학년 학생들이 겪는 자연스러운 과정이기도 합니다."\n\n3. 협력 제안\n"학교에서는 담임으로서 지속적으로 관심을 갖고 지켜보겠습니다. 가정에서는 학교 이야기를 들어주시고 '잘 할 수 있다'는 응원을 자주 해주시면 정말 큰 힘이 됩니다."`,
+    w:'📌 중학교 1학년 부적응은 매우 흔합니다. 조기에 관심을 갖고 대응하면 대부분 잘 적응합니다. 격려와 지지를 강조하세요.'
+  }
 };
 
-let currentSituation = '';
-async function selectSituation(el, type) {
-  document.querySelectorAll('.sensitive-chip').forEach(c => {
-    c.style.fontWeight = '600';
-    c.style.boxShadow = 'none';
-  });
-  el.style.fontWeight = '800';
-  el.style.boxShadow = '0 2px 10px rgba(0,0,0,0.12)';
-
-  if(type === 'other') {
-    document.getElementById('customSituationWrap').style.display = 'block';
-    document.getElementById('customSituation').focus();
-    currentSituation = 'other';
-    return;
-  }
-  document.getElementById('customSituationWrap').style.display = 'none';
-  currentSituation = type;
-  await generateSensitiveResponse();
+let curSit='';
+function pickSit(el, key){
+  document.querySelectorAll('#chips .chip').forEach(c=>c.classList.remove('on'));
+  el.classList.add('on');
+  if(key==='other'){document.getElementById('cwrap').style.display='block';document.getElementById('sitcard').style.display='none';curSit='other';return;}
+  document.getElementById('cwrap').style.display='none';
+  curSit=key; showSit(key);
+}
+function showSit(key){
+  const d=D(); const sit=SITS[key]; if(!sit) return;
+  showL('AI가 대응 문장을 생성 중입니다...');
+  setTimeout(()=>{
+    tw('sitt', sit.t(d.name), 9);
+    document.getElementById('sitwarn').innerHTML=`<div class="note nw">${sit.w}</div>`;
+    document.getElementById('sitcard').style.display='block';
+    hideL();
+  }, 750);
+}
+function regen(){ if(curSit&&curSit!=='other'){showL('다른 표현을 준비 중입니다...');setTimeout(()=>showSit(curSit),350);} }
+function runCustom(){
+  const v=document.getElementById('cinp').value.trim(); if(!v) return;
+  const d=D();
+  showL('AI가 대응 문장을 생성 중입니다...');
+  setTimeout(()=>{
+    const txt=`1. 공감 표현\n"${d.parent}, 말씀해 주신 상황이 쉽지 않으셨을 것 같습니다. 오늘 솔직하게 이야기 나눠주셔서 감사드립니다."\n\n2. 상황 전달\n"담임으로서 ${d.name} 학생의 상황(${v})에 대해 말씀드리게 되었습니다. 판단보다는 학생에게 가장 좋은 방향을 함께 찾고 싶은 마음입니다."\n\n3. 협력 제안\n"학교에서 할 수 있는 지원을 최대한 하겠습니다. 가정에서도 함께 관심을 가져주신다면 ${d.name} 학생이 훨씬 빠르게 나아질 수 있을 것입니다. 정기적으로 상황을 공유해 드리겠습니다."`;
+    tw('sitt', txt, 9);
+    document.getElementById('sitwarn').innerHTML=`<div class="note nw">📌 어떤 상황에서도 학부모를 존중하고, 학생의 이익을 최우선으로 대화하세요.</div>`;
+    document.getElementById('sitcard').style.display='block';
+    hideL();
+  }, 800);
 }
 
-async function generateSensitiveResponse() {
-  const name = document.getElementById('studentName').value || '학생';
-  const label = currentSituation === 'other'
-    ? document.getElementById('customSituation').value || '어려운 상황'
-    : situationLabels[currentSituation];
-
-  showLoading('AI가 대응 문장을 생성 중입니다...');
-
-  const prompt = `당신은 중학교 1학년 담임교사의 학부모 상담을 돕는 전문 교육 상담 도우미입니다.
-학생명: ${name} (중학교 1학년)
-상황: ${label}
-
-중학교 1학년 담임교사가 학부모와의 상담에서 이 민감한 상황을 다룰 때 사용할 수 있는 대응 문장을 작성해 주세요.
-초등학교에서 중학교로 막 진학한 학생의 상황을 감안하여 작성하세요.
-
-형식 (각 항목 1-2문장, 총 300자 이내):
-1. 공감 표현 — 학부모의 입장을 먼저 이해하고 공감하는 문장
-2. 상황 전달 — 비난 없이 사실 중심으로 현재 상황을 전달하는 문장
-3. 협력 제안 — 가정과 학교가 함께할 수 있는 구체적 방법 제안
-
-담임교사가 실제로 사용할 수 있는 자연스럽고 따뜻한 한국어 문장으로 작성하세요.`;
-
-  try {
-    const result = await callClaude(prompt);
-    document.getElementById('sensitiveText').textContent = result;
-
-    const warnings = {
-      grade_drop: '📌 중학교 1학년은 학습량이 급격히 증가하는 시기입니다. 성적 하락의 원인을 단정짓지 말고, 적응 과정임을 함께 고려하세요.',
-      absent: '📌 결석 이유를 먼저 경청하세요. 특히 중학교 초기에는 학교 적응 어려움이 결석으로 나타날 수 있습니다.',
-      bully: '📌 학교폭력 관련 내용은 반드시 공식 절차(학교폭력 신고, 담당 부서 연계)를 안내해야 합니다.',
-      phone: '📌 중학생의 스마트폰 사용은 가정과 학교가 일관된 규칙을 함께 세우는 것이 가장 효과적입니다.',
-      home: '📌 가정환경은 매우 민감한 주제입니다. 충분한 공감 후 필요 시 교육복지사나 전문기관을 연계하세요.',
-      refusal: '📌 방어적 태도의 이면에는 불안이나 걱정이 있을 수 있습니다. 판단 없이 경청하고, 학생을 함께 돕고자 한다는 공통 목표를 강조하세요.',
-      special: '📌 특수교육 또는 학습 지원 필요성 제안 시 부모의 감정을 충분히 배려하고, Wee클래스·교육복지 등 학교 내 지원 옵션을 먼저 안내하세요.',
-      other: '📌 어떤 상황에서도 학부모를 존중하고, 학생의 이익을 최우선으로 대화하세요.'
-    };
-
-    document.getElementById('sensitiveWarnings').innerHTML = `
-      <div class="notice notice-warning">${warnings[currentSituation] || warnings.other}</div>`;
-    document.getElementById('sensitiveOutput').style.display = 'block';
-  } catch(e) {
-    document.getElementById('sensitiveText').textContent = '생성 중 오류가 발생했습니다.\n(' + e.message + ')';
-    document.getElementById('sensitiveOutput').style.display = 'block';
-  }
-  hideLoading();
+/* ─── DONE ─── */
+function done(){
+  const d=D();
+  alert(`✅ ${d.name} 학생 상담 준비 완료!\n\n학부모: ${d.parent}\n상담 유형: ${d.ctype}\n\n성공적인 상담이 되기를 바랍니다! 🎓`);
 }
-
-async function regenerateSensitive() {
-  if(!currentSituation) return;
-  await generateSensitiveResponse();
-}
-
-// ===== INIT =====
-window.onload = () => {
-  // Stagger card animations
-  document.querySelectorAll('.card').forEach((c, i) => {
-    c.style.animationDelay = (i * 0.07) + 's';
-  });
-  document.querySelectorAll('.stat-card').forEach((c, i) => {
-    c.style.animationDelay = (i * 0.08) + 's';
-  });
-};
 </script>
 </body>
 </html>
